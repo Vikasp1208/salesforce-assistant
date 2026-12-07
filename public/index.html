@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Salesforce Assistant</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">S</div>
+          <div>
+            <p class="eyebrow">YOUR SALESFORCE SIDEKICK</p>
+            <h1>CloudGuide</h1>
+          </div>
+        </div>
+        <p class="sidebar-copy">A practical assistant for Salesforce questions, setup, development, and your org.</p>
+
+        <section class="connection-card" aria-labelledby="connection-title">
+          <div class="section-heading">
+            <h2 id="connection-title">Your org</h2>
+            <span id="connection-dot" class="status-dot" aria-hidden="true"></span>
+          </div>
+          <p id="connection-copy" class="muted">Checking connection…</p>
+          <a id="connect-button" class="button button-secondary" href="/auth/salesforce">Connect Salesforce</a>
+          <button id="disconnect-button" class="button button-quiet hidden" type="button">Disconnect</button>
+        </section>
+
+        <section class="privacy-note">
+          <span class="privacy-icon" aria-hidden="true">◈</span>
+          <p>Your org access is read-only. Org records are sent to your configured AI provider only when you turn on org context for a message.</p>
+        </section>
+
+        <div class="sidebar-footer">
+          <span class="avatar" aria-hidden="true">AI</span>
+          <div>
+            <strong>Salesforce Assistant</strong>
+            <span>Private local workspace</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="chat-panel" aria-label="Salesforce assistant chat">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SALESFORCE KNOWLEDGE</p>
+            <h2>Ask anything</h2>
+          </div>
+          <button id="new-chat-button" class="new-chat-button" type="button" aria-label="Start a new chat">
+            <span aria-hidden="true">＋</span> New chat
+          </button>
+        </header>
+
+        <div id="chat-feed" class="chat-feed" aria-live="polite">
+          <div id="welcome" class="welcome">
+            <div class="welcome-icon" aria-hidden="true">✦</div>
+            <p class="eyebrow">HOW CAN I HELP?</p>
+            <h3>Salesforce, made clearer.</h3>
+            <p>Ask a question about Salesforce—or connect your org when you need answers grounded in your own data.</p>
+            <div class="suggestions">
+              <button type="button" class="suggestion">Explain the difference between a role and a profile</button>
+              <button type="button" class="suggestion">How do I troubleshoot a Flow that failed?</button>
+              <button type="button" class="suggestion">Write a SOQL query for recently updated Accounts</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="org-context">
+            <label class="toggle">
+              <input id="org-context-toggle" type="checkbox" disabled>
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>Use my org data</span>
+            </label>
+            <span id="org-context-help" class="context-help">Connect Salesforce to enable</span>
+          </div>
+          <form id="chat-form" class="composer">
+            <label class="sr-only" for="message-input">Your Salesforce question</label>
+            <textarea id="message-input" rows="1" maxlength="4000" placeholder="Ask a Salesforce question…" required></textarea>
+            <button id="send-button" type="submit" aria-label="Send message">
+              <span aria-hidden="true">↑</span>
+            </button>
+          </form>
+          <p class="disclaimer">AI can make mistakes. Verify critical Salesforce changes before applying them.</p>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
